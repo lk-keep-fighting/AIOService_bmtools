@@ -1,7 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>netcoreapp2.1</TargetFramework>
-    <AssetTargetFallback>$(AssetTargetFallback);portable-net45+win8+wp8+wpa81;</AssetTargetFallback>
+    <TargetFramework>net6.0</TargetFramework>
     <AssemblyName>AIOService.Migrator</AssemblyName>
     <OutputType>Exe</OutputType>
     <PackageId>AIOService.Migrator</PackageId>
