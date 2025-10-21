@@ -1,0 +1,55 @@
+# pars:
+# type: 1 # 0-不需要参数，1-已有参数表单编号，2-配置文件声明
+# formId: "l1l3ljasdf" #参数表单编号
+# declare:  后期扩展
+#   - name: "产品名称"
+#     type: txt
+#     defalutValue: ''
+#   - name: 编号
+#     type: qrySelect
+#     relaFormId: ''
+shareDatas: #共享参数设置,参数表单提交的数据，可以不用定义，默认为string类型，追加在共享参数字典中，也可以在这里指定新参数名，通过>获取参数表单的值，@用于取步骤返回的Json值
+  - name: dataId
+    type: Array
+    from: Input #Input参数输入，System系统参数，StepShare步骤共享
+    fromJsonPath: dataId
+  - name: :deleleIds
+    type: Array
+    from: StepShare
+    fromStepId: 2
+    fromStepShareName: ids
+steps:
+  - id: "1" #本流程内唯一的操作编号，负数以及ydtpt.com开头的为系统预留编号，请勿使用
+    type: "Delete" # 操作类型，可以是内置服务，apiAdd、apiEdit、apiDelete、query，外部服务api
+    url: "" #外部调用地址配置
+    describe: "删除"
+    #api的参数定义，若包含@符合，则代表从共享参数取值
+    parameter: >
+      "_id":["@dataId@"],
+      "formId":"dadasdfsadfas"
+    shares:
+      - name: code
+        type: String
+        jsonPath: code
+  # - id: "2"
+  #   type: "query" # 操作类型，可以是内置服务，apiAdd、apiEdit、apiDelete、query，外部服务api
+  #   url: "" #外部调用地址配置
+  #   describe: "查询删除的编号"
+  #   pars: #api的参数定义，若包含@符合，则代表从共享参数取值
+  #     filter:
+  #       - id: "日期列"
+  #         dataType: beforeDay
+  #         value: ["7"]
+  #       - id: "数字列"
+  #         dataType: "range"
+  #         value: [500]
+  #     formId: "asfsa-a-sdfasd--2-3-as-dfc-"
+  #   share:
+  #     ids: "result.items>_id"
+  # - id: "3"
+  #   type: "apiDelete" # 操作类型，可以是内置服务，apiAdd、apiEdit、apiDelete、query，外部服务api
+  #   url: "" #外部调用地址配置
+  #   describe: "删除"
+  #   pars: #api的参数定义，若包含@符合，则代表从共享参数取值
+  #     bill_id: ["@deleleIds"]
+  #     formId: "asdasdfsdfsad"

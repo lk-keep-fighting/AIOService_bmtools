@@ -1,0 +1,100 @@
+# pars:
+# type: 1 # 0-不需要参数，1-已有参数表单编号，2-配置文件声明
+# formId: "l1l3ljasdf" #参数表单编号
+# declare:  后期扩展
+#   - name: "产品名称"
+#     type: txt
+#     defalutValue: ''
+#   - name: 编号
+#     type: qrySelect
+#     relaFormId: ''
+shareDatas: #共享参数设置,参数表单提交的数据，可以不用定义，默认为string类型，追加在共享参数字典中，也可以在这里指定新参数名，通过>获取参数表单的值，@用于取步骤返回的Json值
+  - name: dataId
+    type: StringList
+    from: System #Input参数输入，System系统参数，StepShare步骤共享
+    fromJsonPath: DataIds
+  - name: act_date
+    from: Input #Input参数输入，System系统参数，StepShare步骤共享
+    fromJsonPath: act_date
+  - name: src_id
+    from: Input #Input参数输入，System系统参数，StepShare步骤共享
+    fromJsonPath: src_id
+  - name: memo
+    from: Input #Input参数输入，System系统参数，StepShare步骤共享
+    fromJsonPath: memo
+  - name: _id
+    from: Input #Input参数输入，System系统参数，StepShare步骤共享
+    fromJsonPath: _id
+  # - name: :deleleIds
+  #   type: StringList
+  #   from: StepShare
+  #   fromStepId: 2
+  #   fromStepShareName: ids
+steps:
+  - id: "1"
+    type: "query" # 操作类型，可以是内置服务，apiAdd、apiEdit、apiDelete、query，外部服务api
+    url: "" #外部调用地址配置
+    describe: "查询要删除的编号"
+    parameter: > #api的参数定义，若包含@符合，则代表从共享参数取值
+      {
+      "qryType": "QryByQarameter",
+      "columnList": [
+          {
+              "id": "630b0ab5-0f5e-478e-88b4-bdcbfd29d929",
+              "value": [
+                  "@src_id@"
+              ],
+              "lableType": "Filter",
+              "isReverse": false,
+              "orderNo": 0
+          }
+      ],
+      "formId": "b1581047-718d-4861-8534-1ef5dd1e4893"
+      }
+    shares:
+      - name: sameSrcDataIds
+        type: StringList
+        jsonPath: "$..items[*]._id" #遍历items数组，只获取_id属性组成数组
+
+  - id: "2" #本流程内唯一的操作编号，负数以及ydtpt.com开头的为系统预留编号，请勿使用
+    type: "Add" # 操作类型，可以是内置服务，apiAdd、apiEdit、apiDelete、query，外部服务api
+    url: "" #外部调用地址配置
+    describe: "添加"
+    #api的参数定义，若包含@符合，则代表从共享参数取值
+    parameter: >
+      {
+      "formId":"b1581047-718d-4861-8534-1ef5dd1e4893",
+      "para":{
+        "_id":"@_id@",
+        "memo":"@memo@",
+        "src_id":"@src_id@",
+        "act_date":"@act_date@"
+            }
+      }
+    shares:
+      - name: addedId
+        jsonPath: id
+    notify:
+      msg: 添加成功！
+  - id: "3" #本流程内唯一的操作编号，负数以及ydtpt.com开头的为系统预留编号，请勿使用
+    type: "Delete" # 操作类型，可以是内置服务，apiAdd、apiEdit、apiDelete、query，外部服务api
+    url: "" #外部调用地址配置
+    describe: "删除"
+    #api的参数定义，若包含@符合，则代表从共享参数取值
+    parameter: >
+      {
+      "_formId":"b1581047-718d-4861-8534-1ef5dd1e4893",
+      "_dataId":@sameSrcDataIds@
+      }
+    shares:
+      - name: addedId2
+        jsonPath: id
+    notify:
+      msg: 编辑成功了ddddd
+  # - id: "3"
+  #   type: "apiDelete" # 操作类型，可以是内置服务，apiAdd、apiEdit、apiDelete、query，外部服务api
+  #   url: "" #外部调用地址配置
+  #   describe: "删除"
+  #   pars: #api的参数定义，若包含@符合，则代表从共享参数取值
+  #     bill_id: ["@deleleIds"]
+  #     formId: "asdasdfsdfsad"

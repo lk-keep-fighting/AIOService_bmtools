@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>AIOService.Web.Host</name>
+    </assembly>
+    <members>
+        <member name="M:AIOService.Web.Host.SQLHelper.ExecuteCommand(System.Collections.ArrayList,System.String,System.String@)">
+            <summary>
+            执行数据库操作
+            </summary>
+            <param name="varSqlList">执行sql脚本</param>
+            <param name="connString">数据库连接</param>
+            <param name="errMsg">执行失败直接回滚并返回错误消息</param>
+            <returns></returns>
+        </member>
+        <member name="M:AIOService.Web.Host.SQLScript.#ctor(System.String,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="WebRootPath">程序路径</param>
+            <param name="connStr">数据库连接</param>
+        </member>
+        <member name="M:AIOService.Web.Host.SQLScript.SqlStartup">
+            <summary>
+            执行脚本入口
+            </summary>
+        </member>
+        <member name="M:AIOService.Web.Host.SQLScript.ModifyDataBaseScript(System.String,System.String,System.Collections.Generic.List{System.IO.FileInfo})">
+            <summary>
+            更新数据库脚本.sql文件
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:AIOService.Web.Host.Controllers.HomeController.TestNotification(System.String)">
+            <summary>
+            This is a demo code to demonstrate sending notification to default tenant admin and host admin uers.
+            Don't use this code in production !!!
+            </summary>
+            
+            <param name="message"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

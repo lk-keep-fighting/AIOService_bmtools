@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netcoreapp2.1</TargetFramework>
+    <RuntimeFrameworkVersion>2.1.3</RuntimeFrameworkVersion>
+    <AssetTargetFallback>$(AssetTargetFallback);portable-net45+win8+wp8+wpa81;</AssetTargetFallback>
+    <RootNamespace>AIOService</RootNamespace>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
+    <GenerateRuntimeConfigurationFiles>true</GenerateRuntimeConfigurationFiles>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Migrations\20181120093841_Modify_table_FormOperate_addField%28DataIndex%29.cs" />
+    <Compile Remove="Migrations\20181212051316_ADD_Form_FormFieldRulePart.cs" />
+    <Compile Remove="Migrations\20190409024235_add_table_AIO_Sys_View_OR_AIO_Sys_ViewDetail.cs" />
+    <Compile Remove="Migrations\20190409025359_add_table_AIO_Sys_View_OR_AIO_Sys_ViewDetail.cs" />
+    <Compile Remove="Migrations\20190409025738_add_table_AIO_Sys_View_OR_AIO_Sys_ViewDetail.cs" />
+    <Compile Remove="Migrations\20190412065812_AIO_Sys_ViewDetail_addField_Height.cs" />
+    <Compile Remove="Migrations\20190508062729_add_table_FormForeignKeys.cs" />
+    <Compile Remove="Migrations\20190508063104_Modify_table_FormForeignKeys.cs" />
+    <Compile Remove="Migrations\20190517060235_init.cs" />
+    <Compile Remove="Migrations\20191212015103_FormField_AddField_DataLength.cs" />
+    <Compile Remove="Migrations\20191227065719_add_table_templateaiochat_aioscreen_aiosrneedetail.cs" />
+    <Compile Remove="Migrations\20191227070434_add_table_templateaiochat_aioscreen_aiosrneedetail.cs" />
+    <Compile Remove="Migrations\20191230012637_add_table_TemplateAioChat_AioScreen_AioSrneeDetail.cs" />
+    <Compile Remove="Migrations\20200113053831_add_table_AioDataShare.cs" />
+    <Compile Remove="Migrations\20200113054143_add_table_AioDataShare.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="2.1.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="2.1.1" />
+    <PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="2.2.6" />
+    <PackageReference Include="Pomelo.EntityFrameworkCore.MySql.Design" Version="1.1.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AIOService.Core\AIOService.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <DotNetCliToolReference Include="Microsoft.EntityFrameworkCore.Tools.DotNet" Version="2.0.0" />
+  </ItemGroup>
+</Project>
