@@ -1,14 +1,13 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Reflection;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Mvc.Cors.Internal;
 using Microsoft.Extensions.Configuration;
+using Microsoft.OpenApi.Models;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Castle.Facilities.Logging;
-using Swashbuckle.AspNetCore.Swagger;
 using Abp.AspNetCore;
 using Abp.Castle.Logging.Log4Net;
 using Abp.Extensions;
@@ -34,7 +33,7 @@ namespace AIOService.Web.Host.Startup
     {
         private const string _defaultCorsPolicyName = "localhost";
         private readonly IConfigurationRoot _appConfiguration;
-        public Startup(IHostingEnvironment env)
+        public Startup(IWebHostEnvironment env)
         {
             _appConfiguration = env.GetAppConfiguration();
             string connStr = (_appConfiguration["ConnectionStrings:Default"] ?? "");   //从config中获取SQL连接中的数据库名
@@ -45,9 +44,7 @@ namespace AIOService.Web.Host.Startup
         public IServiceProvider ConfigureServices(IServiceCollection services)
         {
             // MVC
-            services.AddMvc(
-                options => options.Filters.Add(new CorsAuthorizationFilterFactory(_defaultCorsPolicyName))
-            );
+            services.AddControllers();
 
             IdentityRegistrar.Register(services);
             AuthConfigurer.Configure(services, _appConfiguration);
@@ -77,7 +74,7 @@ namespace AIOService.Web.Host.Startup
             var path = Path.Combine(System.AppDomain.CurrentDomain.BaseDirectory, "AIOService.Application.xml");
             services.AddSwaggerGen(options =>
             {
-                options.SwaggerDoc("v1", new Info { Title = "AIOService API", Version = "v1" });
+                options.SwaggerDoc("v1", new OpenApiInfo { Title = "AIOService API", Version = "v1" });
                 options.DocInclusionPredicate((docName, description) => true);
                 options.CustomSchemaIds(type => type.FullName); // 解决相同类名会报错的问题
                 // options.OperationFilter<SecurityRequirementsOperationFilter>();
@@ -87,12 +84,12 @@ namespace AIOService.Web.Host.Startup
                 // options.TagActionsBy(i => i.RelativePath);
                 // options.OrderActionsBy(o => o.RelativePath);
                 // // Define the BearerAuth scheme that's in use
-                options.AddSecurityDefinition("bearerAuth", new ApiKeyScheme()
+                options.AddSecurityDefinition("bearerAuth", new OpenApiSecurityScheme()
                 {
                     Description = "JWT Authorization header using the Bearer scheme. Example: \"Authorization: Bearer {token}\"",
                     Name = "Authorization",
-                    In = "header",
-                    Type = "apiKey"
+                    In = ParameterLocation.Header,
+                    Type = SecuritySchemeType.ApiKey
                 });
 
             });
@@ -107,11 +104,9 @@ namespace AIOService.Web.Host.Startup
             );
         }
 
-        public void Configure(IApplicationBuilder app, IHostingEnvironment env, ILoggerFactory loggerFactory)
+        public void Configure(IApplicationBuilder app, IWebHostEnvironment env, ILoggerFactory loggerFactory)
         {
             app.UseAbp(options => { options.UseAbpRequestLocalization = false; }); // Initializes ABP framework.
-
-            app.UseCors(_defaultCorsPolicyName); // Enable CORS!
 
             app.UseDefaultFiles();
             app.UseStaticFiles();
@@ -127,6 +122,9 @@ namespace AIOService.Web.Host.Startup
                 RequestPath = "/" + _fileSavePath//文件请求路径
             });
 
+            app.UseRouting();
+
+            app.UseCors(_defaultCorsPolicyName); // Enable CORS!
 
             app.UseAuthentication();
 
@@ -137,19 +135,20 @@ namespace AIOService.Web.Host.Startup
             //    routes.MapHub<AbpCommonHub>("/signalr");
             //});
 
-
             //添加http body 加密
             //app.UseHttpContextMiddleware();
 
-            app.UseMvc(routes =>
-            {
-                routes.MapRoute(
-                    name: "defaultWithArea",
-                    template: "{area}/{controller=Home}/{action=Index}/{id?}");
+            app.UseAuthorization();
 
-                routes.MapRoute(
+            app.UseEndpoints(endpoints =>
+            {
+                endpoints.MapControllerRoute(
+                    name: "defaultWithArea",
+                    pattern: "{area}/{controller=Home}/{action=Index}/{id?}");
+
+                endpoints.MapControllerRoute(
                     name: "default",
-                    template: "{controller=Home}/{action=Index}/{id?}");
+                    pattern: "{controller=Home}/{action=Index}/{id?}");
             });
 
             // Enable middleware to serve generated Swagger as a JSON endpoint

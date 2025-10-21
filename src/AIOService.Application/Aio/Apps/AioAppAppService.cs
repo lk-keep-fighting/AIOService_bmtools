@@ -1,4 +1,4 @@
-﻿using Abp.Application.Services.Dto;
+using Abp.Application.Services.Dto;
 using Abp.Authorization;
 using Abp.Domain.Repositories;
 using AIOService.Aio.Dto;
@@ -8,7 +8,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using AIOService.Authorization;
-using Microsoft.AspNetCore.Mvc;
 using AIOService.AppStore.Apps;
 
 namespace AIOService.Aio.Apps
@@ -59,7 +58,6 @@ namespace AIOService.Aio.Apps
         /// </summary>
         /// <param name="appId">The application identifier.</param>
         /// <returns>List&lt;MenuDto_p4&gt;.</returns>
-        [ApiExplorerSettings(GroupName = "v2")]
         public List<AioMenuDto> GetMyAppMenus(string appId)
         {
             return _appAuthManager.GetAuthorizedMenusByAppId(appId);

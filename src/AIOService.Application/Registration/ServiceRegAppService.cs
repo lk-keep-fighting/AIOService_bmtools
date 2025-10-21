@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using Abp.UI;
@@ -6,6 +6,7 @@ using AIOService.Utilities;
 using System.IO;
 using AIOService.IRepositories;
 using System.Management;
+using System.Net.NetworkInformation;
 
 namespace AIOService.Registration
 {
@@ -385,18 +386,53 @@ namespace AIOService.Registration
         /// <returns></returns>
         public string GetCpuID()
         {
-                string cpuId = null;
+            string cpuId = null;
             try
+            {
+                if (OperatingSystem.IsWindows())
                 {
-                
-                ManagementPath wmiPath = new ManagementPath(@"\\.\root\cimv2:win32_processor");
-                ManagementClass mClass = new ManagementClass(wmiPath);
-                ManagementObjectCollection moc = mClass.GetInstances();
-                
-                    foreach (ManagementObject mo in moc) { cpuId = mo.Properties["ProcessorId"].Value.ToString(); break; }
+                    ManagementPath wmiPath = new ManagementPath(@"\\.\root\cimv2:win32_processor");
+                    ManagementClass mClass = new ManagementClass(wmiPath);
+                    ManagementObjectCollection moc = mClass.GetInstances();
+                    foreach (ManagementObject mo in moc)
+                    {
+                        var val = mo.Properties["ProcessorId"]?.Value?.ToString();
+                        if (!string.IsNullOrEmpty(val)) { cpuId = val; break; }
+                    }
                 }
-                catch (Exception ex) { cpuId = string.Format("获取机器码异常,请确认服务器是否安装.net Framework 4.5或以上版本！");/*ex.ToString();*/ }
-                             return cpuId;
+                else
+                {
+                    cpuId = GetFallbackHardwareId();
+                }
+            }
+            catch
+            {
+                cpuId = GetFallbackHardwareId();
+            }
+            return string.IsNullOrWhiteSpace(cpuId) ? "error" : cpuId;
+        }
+
+        private string GetFallbackHardwareId()
+        {
+            try
+            {
+                var interfaces = NetworkInterface.GetAllNetworkInterfaces();
+                foreach (var nic in interfaces)
+                {
+                    if (nic.NetworkInterfaceType == NetworkInterfaceType.Loopback) continue;
+                    if (nic.OperationalStatus != OperationalStatus.Up) continue;
+                    var mac = nic.GetPhysicalAddress();
+                    if (mac != null)
+                    {
+                        var id = mac.ToString();
+                        if (!string.IsNullOrWhiteSpace(id)) return id;
+                    }
+                }
+            }
+            catch
+            {
+            }
+            return "error";
         }
         #endregion
     }
