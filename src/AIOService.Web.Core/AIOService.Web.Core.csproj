@@ -25,6 +25,8 @@
     <PackageReference Include="Abp.AspNetCore" Version="3.8.1" />
     <PackageReference Include="Abp.ZeroCore" Version="3.8.1" />
     <PackageReference Include="Abp.AspNetCore.SignalR" Version="3.8.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="6.0.32" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="6.35.0" />
   </ItemGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
