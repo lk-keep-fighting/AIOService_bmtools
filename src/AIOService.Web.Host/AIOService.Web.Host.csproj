@@ -10,9 +10,7 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
     <DocumentationFile>AIOService.Web.Host.xml</DocumentationFile>
   </PropertyGroup>
-  <ItemGroup>
-    <Content Remove="wwwroot\swagger\ui\index.html" />
-  </ItemGroup>
+
   <ItemGroup>
     <None Include="app.config" />
     <None Update="Dockerfile">
@@ -33,11 +31,7 @@
     <PackageReference Include="Castle.LoggingFacility.MsLogging" Version="3.1.0" />
     <PackageReference Include="Abp.Castle.Log4Net" Version="3.8.1" />
   </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="wwwroot\swagger\ui\index.html">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </EmbeddedResource>
-  </ItemGroup>
+
   <ItemGroup>
     <Content Update="web.config">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
